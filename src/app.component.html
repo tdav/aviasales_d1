@@ -1,0 +1,245 @@
+
+<div class="flex min-h-screen">
+  <!-- Vertical Sidebar -->
+  <aside class="hidden md:flex flex-col items-center justify-center space-y-12 bg-white w-20 shadow-md sticky top-0 h-screen">
+    <div class="flex-grow"></div>
+    <a href="#" class="[writing-mode:vertical-rl] text-gray-500 hover:text-yellow-500 transition-colors text-sm font-medium">About Us</a>
+    <a href="#" class="[writing-mode:vertical-rl] text-gray-500 hover:text-yellow-500 transition-colors text-sm font-medium">Privacy Policy</a>
+    <a href="#" class="[writing-mode:vertical-rl] text-gray-500 hover:text-yellow-500 transition-colors text-sm font-medium">Terms & Conditions</a>
+    <div class="flex-grow"></div>
+    <a href="#" class="p-4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400 hover:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"></rect>
+        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+      </svg>
+    </a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header -->
+      <header class="flex items-center justify-between py-4 border-b border-gray-200">
+        <div class="flex items-center space-x-4">
+          <button class="p-2 md:hidden">
+            <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+          </button>
+          <div class="w-10 h-10 bg-yellow-400 flex items-center justify-center -skew-x-12">
+            <svg class="w-6 h-6 text-white skew-x-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+          <a href="#" class="text-yellow-500 border-b-2 border-yellow-500 pb-1">Home</a>
+          <a href="#" class="text-gray-600 hover:text-yellow-500 transition-colors">Deals & News</a>
+          <a href="#" class="text-gray-600 hover:text-yellow-500 transition-colors">Travel Offerings</a>
+          <a href="#" class="text-gray-600 hover:text-yellow-500 transition-colors">Newsletters</a>
+          <a href="#" class="text-gray-600 hover:text-yellow-500 transition-colors">Popular Destinations</a>
+          <a href="#" class="text-gray-600 hover:text-yellow-500 transition-colors">Popular Countries</a>
+          <a href="#" class="text-gray-600 hover:text-yellow-500 transition-colors">International Sites</a>
+        </nav>
+        <div class="w-10 h-10"></div> <!-- Spacer -->
+      </header>
+
+      <!-- Top Banner (can be dismissed) -->
+      <div class="bg-yellow-400 p-2 text-center text-sm font-medium relative">
+        FLIGHTSPAN
+        <button class="absolute top-1/2 right-4 -translate-y-1/2 text-black hover:text-gray-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      
+      <!-- Cookie Banner -->
+      @if (showCookieBanner()) {
+        <div class="bg-gray-100 border border-gray-200 p-4 mt-6 flex justify-between items-center text-sm">
+          <p class="text-gray-600">By using Flightspan, you consent to our use of cookies.</p>
+          <button (click)="closeCookieBanner()" class="text-gray-500 hover:text-gray-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      }
+
+      <!-- Search Section -->
+      <section class="mt-8">
+        <!-- Search Tabs -->
+        <div class="flex space-x-8 border-b border-gray-200 mb-6">
+          <button (click)="selectSearchTab('flights')" [class.text-gray-800]="activeSearchTab() === 'flights'" [class.border-yellow-400]="activeSearchTab() === 'flights'" [class.text-gray-500]="activeSearchTab() !== 'flights'" [class.border-transparent]="activeSearchTab() !== 'flights'" class="flex items-center space-x-2 pb-3 border-b-2 font-medium transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+            <span>Flights</span>
+          </button>
+          <button (click)="selectSearchTab('hotels')" [class.text-gray-800]="activeSearchTab() === 'hotels'" [class.border-yellow-400]="activeSearchTab() === 'hotels'" [class.text-gray-500]="activeSearchTab() !== 'hotels'" [class.border-transparent]="activeSearchTab() !== 'hotels'" class="flex items-center space-x-2 pb-3 border-b-2 font-medium transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+            <span>Hotels</span>
+          </button>
+          <button (click)="selectSearchTab('cars')" [class.text-gray-800]="activeSearchTab() === 'cars'" [class.border-yellow-400]="activeSearchTab() === 'cars'" [class.text-gray-500]="activeSearchTab() !== 'cars'" [class.border-transparent]="activeSearchTab() !== 'cars'" class="flex items-center space-x-2 pb-3 border-b-2 font-medium transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M18 8a6 6 0 11-12 0 6 6 0 0112 0zm-6 4a4 4 0 100-8 4 4 0 000 8zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 17a5.986 5.986 0 006.546-2.084A5 5 0 0010 16z" clip-rule="evenodd"></path></svg>
+            <span>Cars</span>
+          </button>
+           <button (click)="selectSearchTab('deals')" [class.text-gray-800]="activeSearchTab() === 'deals'" [class.border-yellow-400]="activeSearchTab() === 'deals'" [class.text-gray-500]="activeSearchTab() !== 'deals'" [class.border-transparent]="activeSearchTab() !== 'deals'" class="flex items-center space-x-2 pb-3 border-b-2 font-medium transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5 2a1 1 0 00-1 1v1.118a2.5 2.5 0 01-1.12 2.132l-1.5 1a1 1 0 00-.47 1.477l1.5 2.5a1 1 0 001.478.47l1.326-1.326a2.5 2.5 0 012.132-1.12V5a1 1 0 00-1-1H5zm10 0a1 1 0 00-1 1v4.28a2.5 2.5 0 012.132 1.12l1.326 1.326a1 1 0 001.478-.47l1.5-2.5a1 1 0 00-.47-1.477l-1.5-1a2.5 2.5 0 01-1.12-2.132V3a1 1 0 00-1-1h-2zM5 10.118a2.5 2.5 0 01-1.12 2.132l-1.5 1a1 1 0 00-.47 1.477l1.5 2.5a1 1 0 001.478.47l1.326-1.326a2.5 2.5 0 012.132-1.12V12a1 1 0 00-1-1H5v-.882z" clip-rule="evenodd"></path></svg>
+            <span>Deals</span>
+          </button>
+        </div>
+        
+        <!-- Search Form -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Airports -->
+          <div class="grid grid-cols-2 gap-4 border border-gray-200 p-4 rounded-md">
+            <div>
+              <label class="text-xs text-gray-500">Departure Airport</label>
+              <div class="text-4xl font-bold text-gray-800">NYC <span class="text-3xl font-normal text-gray-500">(New York)</span></div>
+              <div class="text-sm text-gray-400">United States - New York</div>
+            </div>
+            <div>
+              <label class="text-xs text-gray-500">Arrival Airport</label>
+              <div class="text-4xl font-bold text-gray-800">LON <span class="text-3xl font-normal text-gray-500">(London)</span></div>
+              <div class="text-sm text-gray-400">United Kingdom - London</div>
+            </div>
+          </div>
+          <!-- Dates & Options -->
+          <div class="border border-gray-200 p-4 rounded-md">
+            <div class="flex items-center space-x-6 mb-4">
+                <label class="flex items-center cursor-pointer">
+                  <input type="radio" name="trip-type" (change)="selectTripType('return')" [checked]="tripType() === 'return'" class="hidden">
+                  <span class="w-4 h-4 rounded-full border-2" [class.border-yellow-400]="tripType() === 'return'" [class.border-gray-300]="tripType() !== 'return'">
+                    <span class="block w-2 h-2 rounded-full m-0.5" [class.bg-yellow-400]="tripType() === 'return'"></span>
+                  </span>
+                  <span class="ml-2 text-sm text-gray-700">Return</span>
+                </label>
+                 <label class="flex items-center cursor-pointer">
+                  <input type="radio" name="trip-type" (change)="selectTripType('one-way')" [checked]="tripType() === 'one-way'" class="hidden">
+                  <span class="w-4 h-4 rounded-full border-2" [class.border-yellow-400]="tripType() === 'one-way'" [class.border-gray-300]="tripType() !== 'one-way'">
+                     <span class="block w-2 h-2 rounded-full m-0.5" [class.bg-yellow-400]="tripType() === 'one-way'"></span>
+                  </span>
+                  <span class="ml-2 text-sm text-gray-700">One-Way</span>
+                </label>
+                 <label class="flex items-center cursor-pointer">
+                  <input type="radio" name="trip-type" (change)="selectTripType('multi-city')" [checked]="tripType() === 'multi-city'" class="hidden">
+                  <span class="w-4 h-4 rounded-full border-2" [class.border-yellow-400]="tripType() === 'multi-city'" [class.border-gray-300]="tripType() !== 'multi-city'">
+                    <span class="block w-2 h-2 rounded-full m-0.5" [class.bg-yellow-400]="tripType() === 'multi-city'"></span>
+                  </span>
+                  <span class="ml-2 text-sm text-gray-700">Multi-City</span>
+                </label>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex items-center justify-between border border-gray-200 rounded px-3 py-2">
+                <div class="flex items-center space-x-2">
+                   <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span class="font-medium text-gray-700">Thu, 31/5</span>
+                </div>
+                <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+              </div>
+              <div class="flex items-center justify-between border border-gray-200 rounded px-3 py-2">
+                <div class="flex items-center space-x-2">
+                   <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                  <span class="font-medium text-gray-700">Thu, 21/6</span>
+                </div>
+                <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+           <div class="flex items-center justify-between border border-gray-200 rounded px-3 py-2">
+             <span class="font-medium text-gray-700">1 Adult</span>
+             <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+           </div>
+            <div class="flex items-center justify-between border border-gray-200 rounded px-3 py-2">
+             <span class="font-medium text-gray-700">Economy</span>
+             <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+           </div>
+        </div>
+        
+        <!-- Comparison section -->
+        <div class="mt-4 flex flex-wrap items-center text-sm text-gray-600 gap-x-6 gap-y-2">
+          <span>Compare vs Cheapflights:</span>
+          <div class="flex items-center space-x-2">
+            <input type="checkbox" checked class="h-4 w-4 rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
+            <span>All | None</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="w-4 h-4 bg-yellow-400 block"></span>
+            <span>Malaysia Airlines</span>
+          </div>
+           <div class="flex items-center space-x-2">
+            <span class="w-4 h-4 bg-yellow-400 block"></span>
+            <span>Wotif</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="w-4 h-4 bg-yellow-400 block"></span>
+            <span>eDreams</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
+            <span>Expedia</span>
+          </div>
+          <div class="ml-auto flex items-center space-x-2">
+            <input type="checkbox" class="h-4 w-4 rounded border-gray-300 text-yellow-500 focus:ring-yellow-400">
+            <span>Receive our travel deals newsletter</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deals Section -->
+      <section class="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-gray-50 p-6 border border-gray-200 flex flex-col">
+            <h3 class="text-xl font-bold text-gray-800">Travel tips & news</h3>
+            <p class="mt-2 text-gray-600 flex-grow">Tips and tricks from our travel experts to inspire your next adventure.</p>
+            <button class="mt-6 bg-yellow-400 text-gray-900 font-bold py-3 px-6 w-full hover:bg-yellow-500 transition-colors">SEND ME DEALS</button>
+          </div>
+          <div class="bg-gray-50 p-6 border border-gray-200 flex flex-col">
+            <h3 class="text-xl font-bold text-gray-800">Hot Travel Deals</h3>
+            <p class="mt-2 text-gray-600 flex-grow">Today's hottest travel deals, including flights, hotels and packages.</p>
+            <button class="mt-6 bg-black text-white font-bold py-3 px-6 w-full hover:bg-gray-800 transition-colors">SEND ME DEALS</button>
+          </div>
+        </div>
+
+        <!-- Main Deal Card -->
+        <div class="relative rounded-lg overflow-hidden shadow-lg group">
+          @let deal = mainDealImages()[mainDealImageIndex()];
+          <img [ngSrc]="deal.imageUrl" alt="Beautiful travel destination" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" width="800" height="400">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+          <div class="absolute top-4 left-4 bg-yellow-400 text-black text-xs font-bold px-2 py-1">Flights around the World</div>
+          
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+            <h3 class="text-2xl font-bold">Bringing you the latest deals and news articles hot off the press.</h3>
+            <div class="mt-4 flex justify-end">
+              <div class="bg-white/90 backdrop-blur-sm text-black p-3 rounded-lg text-right">
+                <div class="text-sm font-medium text-gray-600">{{ deal.date }}</div>
+                <div class="font-bold text-lg">{{ deal.deal }}</div>
+                <div class="text-sm text-gray-500">now <span class="text-yellow-600 font-bold">${{ deal.price }}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <button (click)="prevDeal()" class="absolute top-1/2 left-2 -translate-y-1/2 bg-white/80 p-2 rounded-full text-black hover:bg-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          </button>
+          <button (click)="nextDeal()" class="absolute top-1/2 right-2 -translate-y-1/2 bg-white/80 p-2 rounded-full text-black hover:bg-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Popular Destinations -->
+      <section class="mt-12 mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Popular Destinations</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          @for (dest of popularDestinations(); track dest.city) {
+            <div class="group relative overflow-hidden rounded-lg shadow-md">
+              <img [ngSrc]="dest.imageUrl" [alt]="'Image of ' + dest.city" class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105" width="400" height="300">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+              <div class="absolute top-2 right-2 bg-yellow-400 text-black text-sm font-bold px-3 py-1 rounded-full">${{dest.price}}</div>
+              <div class="absolute bottom-0 left-0 p-4 text-white">
+                <h3 class="font-bold text-lg">{{dest.city}}, {{dest.country}}</h3>
+                <a href="#" class="text-sm text-yellow-300 hover:text-white transition-colors">See all Deals</a>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
